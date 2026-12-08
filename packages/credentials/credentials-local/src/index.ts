@@ -135,6 +135,13 @@ async function assertOwnerOnly(filename: string): Promise<void> {
   }
   /* v8 ignore next -- POSIX coverage cannot take the Windows peer; native Windows coverage does. */
   if (process.platform === 'win32') return
+  /* OpenHarmony: the /storage hmdfs forces group bits to mirror the owner
+   * (chmod 600 reports 660, chmod 400 reports 660), so the group/other
+   * probe can never pass there regardless of the intended mode. The widened
+   * local sidesteps @types/node, whose Platform union predates openharmony. */
+  /* v8 ignore next -- POSIX coverage cannot take the OpenHarmony peer. */
+  const platform: string = process.platform
+  if (platform === 'openharmony') return
   /* v8 ignore start -- Windows has no POSIX mode enforcement; POSIX behavior tests enforce this peer. */
   const offending = mode & GROUP_OTHER_BITS
   if (offending === 0) return

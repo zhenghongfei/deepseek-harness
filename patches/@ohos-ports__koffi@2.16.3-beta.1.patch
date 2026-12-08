@@ -1,0 +1,64 @@
+diff --git a/index.d.ts b/index.d.ts
+index edf7d931b2ea660321caa8d095ac946c0141f1f8..0dd39b71dd4e94c9ae03cc49d4a3a138a36b5d4a 100644
+--- a/index.d.ts
++++ b/index.d.ts
+@@ -286,3 +286,59 @@ export namespace node {
+     export function poll(fd: number, opts: IKoffiPollOptions, callback: (ev: IKoffiPollEvents) => void): PollHandle;
+     export function poll(fd: number, callback: (ev: IKoffiPollEvents) => void): PollHandle;
+ }
++
++/**
++ * koffi 3.x-style default export surface. koffi 3.x ships `export default
++ * DefaultObject`, and consumers type the module as
++ * `typeof import('koffi')['default']`. The CommonJS runtime of this port
++ * already exposes these members on `module.exports`; this declaration
++ * mirrors that shape so 3.x-style imports type-check unchanged.
++ */
++declare const DefaultObject: {
++    load: typeof load;
++    struct: typeof struct;
++    pack: typeof pack;
++    union: typeof union;
++    array: typeof array;
++    opaque: typeof opaque;
++    pointer: typeof pointer;
++    out: typeof out;
++    inout: typeof inout;
++    disposable: typeof disposable;
++    proto: typeof proto;
++    register: typeof register;
++    unregister: typeof unregister;
++    as: typeof as;
++    decode: typeof decode;
++    address: typeof address;
++    call: typeof call;
++    encode: typeof encode;
++    view: typeof view;
++    sizeof: typeof sizeof;
++    alignof: typeof alignof;
++    offsetof: typeof offsetof;
++    resolve: typeof resolve;
++    introspect: typeof introspect;
++    alias: typeof alias;
++    config: typeof config;
++    stats: typeof stats;
++    alloc: typeof alloc;
++    free: typeof free;
++    errno: typeof errno;
++    reset: typeof reset;
++    extension: typeof extension;
++    os: typeof os;
++    types: typeof types;
++    node: typeof node;
++};
++
++export default DefaultObject;
++
++/**
++ * koffi 3.x-style `type.size` accessor, declaration-merged with the
++ * `IKoffiCType` above. koffi 3.x type objects carry `size`, so consumers
++ * that read `type.size` (Windows-only guards) type-check unchanged.
++ */
++interface IKoffiCType {
++    size: number
++}

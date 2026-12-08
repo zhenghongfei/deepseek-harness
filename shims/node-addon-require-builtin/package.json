@@ -1,0 +1,9 @@
+{
+  "name": "node-addon-require-builtin",
+  "version": "0.1.9",
+  "description": "OpenHarmony JS shim: replaces the native require_builtin napi addon by requiring Node internals directly under --expose-internals (NODE_OPTIONS=--expose-internals).",
+  "main": "index.js",
+  "files": [
+    "index.js"
+  ]
+}
